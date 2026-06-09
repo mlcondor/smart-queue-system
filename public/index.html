@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Queue Token Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ✅ LOGIN SECTION -->
+<div id="loginSection">
+  <h2>Login</h2>
+
+  <input id="username" placeholder="Username"><br><br>
+  <input id="password" type="password" placeholder="Password"><br><br>
+
+  <button onclick="login()">Login</button>
+
+  <p id="error"></p>
+</div>
+
+<hr>
+
+<!-- ✅ APP SECTION -->
+<div id="appSection" style="display:none;">
+
+  <h1>Smart Queue Token Management System</h1>
+
+  <!-- ✅ Customer -->
+  <button onclick="selectToken()">Select Token</button>
+
+  <h3>Your Token: <span id="myToken">None</span></h3>
+
+  <hr>
+
+  <!-- ✅ Operator -->
+  <button onclick="callNext()">Call Next</button>
+
+  <hr>
+
+  <!-- ✅ Display -->
+  <h2>Now Serving: <span id="current">None</span></h2>
+  <h3>Waiting: <span id="waiting"></span></h3>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

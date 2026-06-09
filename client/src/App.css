@@ -1,0 +1,263 @@
+/* 🌍 Global Styles */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+/* 🧱 Main Container */
+.App {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.6s ease;
+}
+
+/* ✨ Smooth fade */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🏷️ Title */
+h1 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+/* 👤 USER INFO */
+.user-info {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 15px;
+  color: #555;
+}
+
+/* 📄 Login Box */
+.login-box {
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 85%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.login-box input:focus {
+  border-color: #4facfe;
+  outline: none;
+  box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
+}
+
+/* 🔘 Buttons */
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: linear-gradient(45deg, #4facfe, #007bff);
+  color: white;
+  transition: all 0.3s ease;
+  margin: 5px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔴 Logout Button */
+button.logout {
+  background: linear-gradient(45deg, #ff4d4d, #cc0000);
+}
+
+/* 🎛️ Controls Section */
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* 📊 Status Box */
+.status {
+  padding: 20px;
+  background: #f7f9fc;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* ✅ Now Serving */
+.now-serving {
+  font-size: 28px;
+  font-weight: bold;
+  color: #28a745;
+}
+
+/* 📋 Queue List */
+ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+li {
+  font-size: 18px;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+li:hover {
+  transform: translateX(5px);
+  background: #eef6ff;
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  .App {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .login-box input {
+    width: 100%;
+  }
+}
+/* DASHBOARD LAYOUT */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  background: #1e293b;
+  color: white;
+  padding: 25px;
+}
+
+.sidebar h2 {
+  margin-bottom: 10px;
+}
+
+.menu p {
+  margin: 8px 0;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.menu p:hover {
+  opacity: 1;
+}
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+  padding: 25px;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* CARD GRID */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* CARDS */
+.card {
+  padding: 40px;  /* ✅ BIGGER */
+  border-radius: 14px;
+  color: white;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  height: 140px;  /* ✅ FIX SIZE */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card h1 {
+  font-size: 40px; /* ✅ BIG NUMBER */
+  margin: 0;
+}
+
+/* COLORS */
+.green { background: linear-gradient(45deg, #28a745, #63d471); }
+.red { background: linear-gradient(45deg, #ff4d4d, #ff7676); }
+.blue { background: linear-gradient(45deg, #007bff, #4facfe); }
+.purple { background: linear-gradient(45deg, #6f42c1, #a770ef); }
+
+/* SECTIONS */
+.section {
+  margin-top: 30px;
+}
+
+/* SERVICES */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service {
+  padding: 20px;
+  font-size: 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* SERVICE COLORS */
+.orange { background: #f39c12; }
+.navy { background: #2980b9; }
+.green2 { background: #27ae60; }
+.pink { background: #c0392b; }
+
+/* TOKEN LIST */
+.token-list {
+  width: 100%;
+}
+
+.token-list li {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.empty {
+  color: #777;
+}
