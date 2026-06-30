@@ -7,23 +7,24 @@ const app = express();
 const PORT = 5000;
 
 /* ===========================
-   MIDDLEWARE
+   ✅ MIDDLEWARE
 =========================== */
 app.use(cors());
 app.use(express.json());
 
 /* ===========================
-   DATABASE CONNECTION
+   ✅ DATABASE CONNECTION
 =========================== */
 const pool = mysql.createPool({
   host: "localhost",
   user: "root",
   password: "Sulayman@6058",
   database: "smart_queue_db",
+  waitForConnections: true,
 });
 
 /* ===========================
-   LOGIN
+   ✅ LOGIN
 =========================== */
 app.post("/api/login", async (req, res) => {
   try {
@@ -60,7 +61,7 @@ app.post("/api/login", async (req, res) => {
 });
 
 /* ===========================
-   CREATE TOKEN
+   ✅ CREATE TOKEN
 =========================== */
 app.post("/api/tokens", async (req, res) => {
   const conn = await pool.getConnection();
@@ -73,7 +74,7 @@ app.post("/api/tokens", async (req, res) => {
     );
 
     let next = rows[0].current_token_number + 1;
-    let token = `${rows[0].prefix}-${String(next).padStart(3, "0")}`;
+    let tokenNumber = `${rows[0].prefix}-${String(next).padStart(3, "0")}`;
 
     await conn.query(
       "UPDATE service_queues SET current_token_number = ? WHERE id = 1",
@@ -82,16 +83,16 @@ app.post("/api/tokens", async (req, res) => {
 
     await conn.query(
       "INSERT INTO tokens (token_number, queue_id, status) VALUES (?, 1, 'waiting')",
-      [token]
+      [tokenNumber]
     );
 
     await conn.commit();
 
-    res.json({ token });
+    res.json({ token: tokenNumber });
 
   } catch (err) {
     await conn.rollback();
-    console.error(err);
+    console.error("TOKEN ERROR:", err);
     res.status(500).json(err);
   } finally {
     conn.release();
@@ -99,7 +100,7 @@ app.post("/api/tokens", async (req, res) => {
 });
 
 /* ===========================
-   CALL NEXT TOKEN
+   ✅ CALL NEXT TOKEN (FIXED LOGIC)
 =========================== */
 const callNext = async (req, res) => {
   const conn = await pool.getConnection();
@@ -107,12 +108,12 @@ const callNext = async (req, res) => {
   try {
     await conn.beginTransaction();
 
-    // Move serving → called
+    // ✅ Complete current serving token
     await conn.query(
-      "UPDATE tokens SET status='called' WHERE status='serving'"
+      "UPDATE tokens SET status='completed', completed_at = NOW() WHERE status='serving'"
     );
 
-    // Get next waiting
+    // ✅ Get next waiting token
     const [rows] = await conn.query(
       "SELECT * FROM tokens WHERE status='waiting' ORDER BY id ASC LIMIT 1 FOR UPDATE"
     );
@@ -124,15 +125,16 @@ const callNext = async (req, res) => {
 
     const token = rows[0];
 
-    // Set to serving
+    // ✅ Set token to serving
     await conn.query(
-      "UPDATE tokens SET status='serving', called_at=NOW() WHERE id=?",
+      "UPDATE tokens SET status='serving', called_at = NOW() WHERE id = ?",
       [token.id]
     );
 
     await conn.commit();
 
     res.json({
+      success: true,
       current: token.token_number,
     });
 
@@ -149,23 +151,77 @@ app.post("/api/tokens/next", callNext);
 app.get("/api/tokens/next", callNext);
 
 /* ===========================
-   STATUS (FULL)
+   ✅ SERVE TOKEN (OPTIONAL)
+=========================== */
+app.post("/api/tokens/:id/serve", async (req, res) => {
+  try {
+    await pool.query(
+      "UPDATE tokens SET status = 'serving', served_at = NOW() WHERE id = ?",
+      [req.params.id]
+    );
+
+    res.json({ success: true });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json(err);
+  }
+});
+
+/* ===========================
+   ✅ COMPLETE TOKEN (MANUAL)
+=========================== */
+app.post("/api/tokens/:id/complete", async (req, res) => {
+  try {
+    await pool.query(
+      "UPDATE tokens SET status = 'completed', completed_at = NOW() WHERE id = ?",
+      [req.params.id]
+    );
+
+    res.json({ success: true });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json(err);
+  }
+});
+
+/* ===========================
+   ✅ SKIP TOKEN
+=========================== */
+app.post("/api/tokens/:id/skip", async (req, res) => {
+  try {
+    await pool.query(
+      "UPDATE tokens SET status = 'skipped' WHERE id = ?",
+      [req.params.id]
+    );
+
+    res.json({ success: true });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json(err);
+  }
+});
+
+/* ===========================
+   ✅ STATUS (FULL VIEW)
 =========================== */
 app.get("/api/status", async (req, res) => {
   try {
-    // ✅ Waiting tokens
+    // ✅ Waiting
     const [waiting] = await pool.query(
       "SELECT token_number FROM tokens WHERE status='waiting' ORDER BY id ASC"
     );
 
-    // Current token
+    // ✅ Current
     const [current] = await pool.query(
       "SELECT token_number FROM tokens WHERE status='serving' LIMIT 1"
     );
 
-    // Called tokens (last 5)
+    // ✅ Last called (completed)
     const [called] = await pool.query(
-      "SELECT token_number FROM tokens WHERE status='called' ORDER BY id DESC LIMIT 5"
+      "SELECT token_number FROM tokens WHERE status='completed' ORDER BY id DESC LIMIT 5"
     );
 
     res.json({
@@ -181,12 +237,12 @@ app.get("/api/status", async (req, res) => {
 });
 
 /* ===========================
-   GET TOKENS
+   ✅ GET ALL TOKENS
 =========================== */
 app.get("/api/tokens", async (req, res) => {
   try {
     const [rows] = await pool.query(
-      "SELECT * FROM tokens ORDER BY id ASC"
+      "SELECT * FROM tokens ORDER BY id DESC"
     );
     res.json(rows);
   } catch (err) {
@@ -195,14 +251,14 @@ app.get("/api/tokens", async (req, res) => {
 });
 
 /* ===========================
-   ROOT
+   ✅ ROOT
 =========================== */
 app.get("/", (req, res) => {
-  res.send("Backend Running");
+  res.send("✅ Smart Queue Backend Running");
 });
 
 /* ===========================
-   START SERVER
+   ✅ START SERVER
 =========================== */
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
