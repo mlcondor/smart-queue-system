@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import API from "./api";
-import "./App.css"; // make sure CSS is used
+import "./App.css";
 
 function Display() {
   const [current, setCurrent] = useState("--");
@@ -27,7 +27,7 @@ function Display() {
   return (
     <div className="dashboard">
 
-      {/* ✅ SIDEBAR */}
+      {/* SIDEBAR */}
       <div className="sidebar">
         <h2>🎫 Smart Queue</h2>
         <p>📍 Branch: Main</p>
@@ -41,49 +41,64 @@ function Display() {
         </div>
       </div>
 
-      {/* ✅ MAIN */}
+      {/* MAIN */}
       <div className="main">
 
         <h2 className="title">Dashboard Overview</h2>
 
-        {/* ✅ STAT CARDS */}
+        {/* KPI CARDS */}
         <div className="card-grid">
 
-          <div className="card green">
+          <div className="card">
             <h1>{current}</h1>
             <span>Current</span>
           </div>
 
-          <div className="card red">
+          <div className="card">
             <h1>{waiting.length}</h1>
             <span>Waiting</span>
           </div>
 
-          <div className="card blue">
+          <div className="card">
             <h1>{called.length}</h1>
             <span>Called</span>
           </div>
 
-          <div className="card purple">
+          <div className="card">
             <h1>{waiting.length + called.length}</h1>
             <span>Total</span>
           </div>
 
         </div>
 
-        {/* ✅ SERVICES */}
+        {/* CHART PLACEHOLDER */}
+        <div className="grid-2">
+
+          <div className="box">
+            <h3>Queue Overview</h3>
+            <p>Chart goes here</p>
+          </div>
+
+          <div className="box">
+            <h3>Service Breakdown</h3>
+            <p>Chart goes here</p>
+          </div>
+
+        </div>
+
+        {/* SERVICES */}
         <div className="section">
           <h3>Services</h3>
 
           <div className="service-grid">
-            <div className="service orange">Cash Deposit</div>
-            <div className="service navy">ATM</div>
-            <div className="service green2">Check Submit</div>
-            <div className="service pink">Other</div>
+            <div className="service">Cash Deposit</div>
+            <div className="service">ATM</div>
+            <div className="service">Check Submit</div>
+            <div className="service">Other</div>
           </div>
         </div>
 
-        {/* ✅ CALLED TOKENS */}
+        {/* CALLED TOKENS */}
         <div className="section">
           <h3>Called Tokens</h3>
 

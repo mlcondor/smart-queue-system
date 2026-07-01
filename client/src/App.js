@@ -65,11 +65,19 @@ function App() {
     const interval = setInterval(fetchStatus, 3000);
     return () => clearInterval(interval);
   }, []);
-if (window.location.pathname === "/display") {
-  const savedUser = JSON.parse(localStorage.getItem("user"));
+const path = window.location.pathname;
 
-  if (!savedUser || savedUser.role !== "admin") {
-    return <h2 style={{ textAlign: "center" }}>⛔ Access Denied</h2>;
+if (path === "/display") {
+  const savedUser = localStorage.getItem("user");
+
+  if (!savedUser) {
+    return <h2 style={{ textAlign: "center" }}>Access Denied</h2>;
+  }
+
+  const parsedUser = JSON.parse(savedUser);
+
+  if (parsedUser.role !== "admin") {
+    return <h2 style={{ textAlign: "center" }}>Access Denied</h2>;
   }
 
   return <Display />;
