@@ -1,0 +1,314 @@
+/* ==========================================================
+   ADMIN DASHBOARD (db- classes)
+========================================================== */
+
+.db-page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--sq-bg) fixed;
+  color: #1c2840;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  text-align: left;
+  z-index: 100;
+}
+
+.db-page * {
+  box-sizing: border-box;
+}
+
+/* ---------------- HEADER ---------------- */
+.db-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 28px;
+  background: rgba(30, 16, 70, 0.28);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(30, 16, 70, 0.25);
+}
+
+.db-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.db-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #0d47c9;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.db-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.db-subtitle {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.db-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-link {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.db-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.db-logout {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #d93838;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------------- BODY ---------------- */
+.db-body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.db-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.db-segment {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #dde4f1;
+}
+
+.db-seg {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #4a5f8a;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.db-seg.active {
+  background: #0d47c9;
+  color: #fff;
+}
+
+.db-updated {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.db-error {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fdecec;
+  color: #a12020;
+  font-weight: 600;
+}
+
+/* KPI tiles */
+.db-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.db-tile {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e3e9f4;
+}
+
+.db-tile-main {
+  background: #0d47c9;
+  border-color: #0d47c9;
+  color: #fff;
+}
+
+.db-tile-value {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-tile-label {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b7a99;
+}
+
+.db-tile-main .db-tile-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Cards */
+.db-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.db-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e3e9f4;
+}
+
+.db-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1c2840;
+}
+
+.db-card-sub {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #6b7a99;
+  text-transform: capitalize;
+}
+
+.db-chart {
+  position: relative;
+}
+
+.db-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #6b7a99;
+}
+
+/* Tables */
+.db-table-wrap {
+  overflow-x: auto;
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.db-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7a99;
+  background: #f6f8fc;
+  border-bottom: 1px solid #e3e9f4;
+}
+
+.db-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #eef2f8;
+  color: #33415c;
+}
+
+.db-table tr:last-child td {
+  border-bottom: none;
+}
+
+.db-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.db-strong {
+  font-weight: 700;
+  color: #1c2840 !important;
+}
+
+.db-muted {
+  color: #8592ad;
+}
+
+.db-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e5edfd;
+  color: #0d47c9;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.db-empty-cell {
+  text-align: center;
+  color: #8592ad;
+  padding: 22px !important;
+}
+
+.db-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #8592ad;
+  padding-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .db-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .db-body,
+  .db-header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* App.css has a strong global "button" rule — keep dashboard buttons as designed */
+.db-page button.db-seg { background: transparent !important; color: #4a5f8a !important; }
+.db-page button.db-seg:hover { background: #eef3fc !important; }
+.db-page button.db-seg.active { background: #0d47c9 !important; color: #fff !important; }
+.db-page button.db-logout { background: #d93838 !important; color: #fff !important; }

@@ -1,0 +1,131 @@
+/* ==========================================================
+   SELF-SERVICE TICKET KIOSK (classes start with "ks-")
+   and the printed 80 mm ticket (classes start with "kp-")
+========================================================== */
+.ks-page * { box-sizing: border-box; }
+
+.ks-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sq-bg);
+  color: #fff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  user-select: none;
+}
+
+.ks-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  background: #eef3fc;
+  color: #0a2a6b;
+}
+.ks-logo {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  background: #0d47c9; color: #fff;
+  font-weight: 800; font-size: 20px; letter-spacing: 1px;
+}
+.ks-title { font-weight: 800; font-size: 22px; }
+.ks-subtitle { font-size: 15px; color: #4a5f8a; }
+.ks-pill {
+  margin-left: auto;
+  background: #16a34a; color: #fff;
+  border-radius: 999px; padding: 4px 14px;
+  font-size: 14px; font-weight: 700;
+}
+.ks-pill.ks-off { background: #d93838; }
+
+.ks-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 30px;
+  text-align: center;
+}
+.ks-welcome { font-size: clamp(40px, 7vw, 72px); font-weight: 800; }
+.ks-hint { font-size: clamp(18px, 2.6vw, 26px); color: #dbe6ff; }
+
+/* App.css has a very broad button rule (button:not(.logout):not(.skip)…),
+   so the kiosk buttons need a more specific selector to keep their look. */
+.ks-page .ks-screen .ks-main button.ks-btn.ks-btn {
+  margin-top: 10px;
+  min-width: min(560px, 90vw);
+  padding: 34px 40px;
+  border: none;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #0a3aa8;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  touch-action: manipulation;
+}
+.ks-page .ks-screen .ks-main button.ks-btn.ks-btn:active { transform: scale(0.98); }
+.ks-page .ks-screen .ks-main button.ks-btn.ks-btn:disabled { opacity: 0.6; cursor: default; }
+.ks-page .ks-screen .ks-main button.ks-btn.ks-btn.ks-btn-light {
+  min-width: 0;
+  padding: 16px 48px;
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  box-shadow: none;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+.ks-page .ks-screen .ks-main button.ks-btn.ks-btn:hover { background: #ffffff; }
+.ks-page .ks-screen .ks-main button.ks-btn.ks-btn.ks-btn-light:hover { background: rgba(255, 255, 255, 0.25); }
+
+.ks-waiting { font-size: 22px; color: #dbe6ff; min-height: 28px; }
+.ks-error {
+  background: #fff1f1; color: #b42318;
+  border-radius: 12px; padding: 12px 20px;
+  font-size: 18px; font-weight: 600;
+}
+
+.ks-done { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ks-label { font-size: 22px; letter-spacing: 3px; font-weight: 700; color: #dbe6ff; }
+.ks-token {
+  font-size: clamp(90px, 16vw, 180px);
+  font-weight: 900;
+  line-height: 1;
+  background: #fff;
+  color: #0a3aa8;
+  border-radius: 28px;
+  padding: 24px 56px;
+}
+
+/* ---------- Printed ticket: hidden on screen ---------- */
+.ks-print { display: none; }
+
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .ks-screen { display: none !important; }
+  .ks-print {
+    display: block;
+    width: 80mm;
+    margin: 0;
+    padding: 4mm 4mm 6mm;
+    overflow-wrap: break-word;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+  }
+}
+
+/* (also used when the ticket is shown on screen for checking) */
+.kp-branch { font-size: 15pt; font-weight: 800; }
+.kp-sub { font-size: 10pt; }
+.kp-rule { border-top: 1px dashed #000; margin: 3mm 0; }
+.kp-label { font-size: 10pt; letter-spacing: 2px; font-weight: 700; }
+.kp-token { font-size: 40pt; font-weight: 900; line-height: 1.1; margin: 1mm 0 2mm; }
+.kp-line { font-size: 11pt; margin: 1mm 0; }
+.kp-qr { display: flex; justify-content: center; margin: 1mm 0 2mm; }
+.kp-small { font-size: 8.5pt; margin-top: 1mm; }

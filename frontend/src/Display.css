@@ -1,0 +1,534 @@
+/* ==========================================================
+   PUBLIC QUEUE DISPLAY — TV layout
+   All classes start with "qd-" so they don't clash with App.css
+========================================================== */
+
+.qd-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vh;
+  padding: 2vh 1.6vw;
+  background: var(--sq-bg);
+  color: #ffffff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.qd-screen * {
+  box-sizing: border-box;
+}
+
+/* ---------------- HEADER ---------------- */
+.qd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4vh 1.6vw;
+  background: #eef3fc;
+  color: #0a2a6b;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.qd-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+}
+
+.qd-logo {
+  width: 3.4vw;
+  height: 3.4vw;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #0d47c9;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(16px, 1.4vw, 28px);
+  letter-spacing: 1px;
+}
+
+.qd-divider {
+  width: 2px;
+  height: 4.5vh;
+  background: #b9c7e6;
+}
+
+.qd-title {
+  font-size: clamp(16px, 1.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.qd-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  font-size: clamp(11px, 0.9vw, 18px);
+  color: #4a5f8a;
+}
+
+.qd-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: clamp(10px, 0.75vw, 15px);
+  font-weight: 700;
+  color: #fff;
+}
+
+.qd-live {
+  background: #18a957;
+}
+
+.qd-offline {
+  background: #d93838;
+}
+
+.qd-clock {
+  text-align: right;
+}
+
+.qd-time {
+  font-size: clamp(22px, 2.4vw, 48px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0d47c9;
+  line-height: 1;
+}
+
+.qd-date {
+  font-size: clamp(11px, 0.85vw, 17px);
+  color: #4a5f8a;
+  margin-top: 4px;
+}
+
+/* ---------------- MAIN PANELS ---------------- */
+.qd-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4vw;
+  min-height: 0;
+}
+
+.qd-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 2.2vh 1.6vw;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  min-height: 0;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+.qd-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.4vh;
+  margin-bottom: 2.4vh;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: clamp(14px, 1.3vw, 26px);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.qd-count {
+  font-size: clamp(11px, 0.9vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Now serving */
+.qd-serving {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5vw;
+  padding: 3vh 2vw;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+}
+
+.qd-serving-token {
+  font-size: clamp(48px, 7vw, 150px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.qd-counter {
+  text-align: center;
+  padding: 1.6vh 1.6vw;
+  background: #3a7bf0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  min-width: 9vw;
+}
+
+.qd-counter-label {
+  font-size: clamp(10px, 0.8vw, 16px);
+  opacity: 0.9;
+}
+
+.qd-counter-number {
+  font-size: clamp(32px, 4vw, 84px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* Flash when a new token is called */
+.qd-flash {
+  animation: qd-pulse 0.75s ease-in-out 4;
+}
+
+@keyframes qd-pulse {
+  0%,
+  100% {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+  50% {
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Waiting queue grid */
+.qd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4vh 1vw;
+  align-content: start;
+}
+
+.qd-chip {
+  padding: 1.8vh 0.5vw;
+  text-align: center;
+  background: #3a7bf0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  font-size: clamp(16px, 1.7vw, 36px);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.qd-next {
+  background: #ffffff;
+  color: #0d47c9;
+}
+
+.qd-more {
+  margin-top: auto;
+  padding-top: 1.5vh;
+  text-align: center;
+  font-size: clamp(12px, 1vw, 20px);
+  opacity: 0.85;
+}
+
+.qd-empty {
+  margin-top: 3vh;
+  text-align: center;
+  font-size: clamp(14px, 1.2vw, 24px);
+  opacity: 0.75;
+}
+
+/* ---------------- TICKER ---------------- */
+.qd-ticker {
+  display: flex;
+  align-items: stretch;
+  height: 5.5vh;
+  min-height: 36px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.qd-ticker-label {
+  display: flex;
+  align-items: center;
+  padding: 0 1.2vw;
+  background: #082f8c;
+  font-weight: 800;
+  font-size: clamp(11px, 0.9vw, 18px);
+  letter-spacing: 1px;
+}
+
+.qd-ticker-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #18a957;
+}
+
+.qd-ticker-text {
+  display: flex;
+  white-space: nowrap;
+  animation: qd-scroll 40s linear infinite;
+  font-size: clamp(12px, 1.1vw, 22px);
+  font-weight: 600;
+}
+
+.qd-ticker-text span {
+  padding-right: 6vw;
+}
+
+@keyframes qd-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------- SMALL SCREENS ---------------- */
+@media (max-width: 800px) {
+  .qd-screen {
+    position: static;
+    min-height: 100vh;
+  }
+
+  .qd-main {
+    grid-template-columns: 1fr;
+  }
+
+  .qd-serving {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================
+   OPERATOR CONSOLE additions (op- classes)
+========================================================== */
+.op-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.4vw;
+}
+
+.op-logout {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #d93838;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(12px, 0.9vw, 17px);
+  cursor: pointer;
+}
+
+.op-counter-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.op-counter-pick select {
+  padding: 2px 6px;
+  border: 1px solid #b9c7e6;
+  border-radius: 6px;
+  background: #fff;
+  color: #0a2a6b;
+  font-weight: 700;
+  font-size: inherit;
+}
+
+.op-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8vw;
+  margin-top: 2.6vh;
+}
+
+.op-btn {
+  padding: 2.2vh 0.5vw;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(14px, 1.25vw, 26px);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+
+.op-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.op-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.op-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.op-call {
+  background: #ffffff;
+  color: #0d47c9;
+}
+
+.op-skip {
+  background: #e8930c;
+}
+
+.op-recall {
+  background: #18a957;
+}
+
+.op-complete {
+  background: #6a4ee6;
+}
+
+.op-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8vw;
+  margin-top: auto;
+  padding-top: 2.4vh;
+}
+
+.op-stat {
+  padding: 1.6vh 1vw;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.op-stat-value {
+  font-size: clamp(24px, 2.6vw, 52px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.op-stat-label {
+  font-size: clamp(11px, 0.85vw, 16px);
+  opacity: 0.85;
+}
+
+.op-issue {
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(13px, 1.05vw, 22px);
+  cursor: pointer;
+}
+
+.op-issue:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.op-others {
+  margin-top: auto;
+  padding-top: 2vh;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.op-others-title {
+  font-size: clamp(12px, 0.95vw, 18px);
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 1.2vh;
+  opacity: 0.9;
+}
+
+.op-others-empty {
+  font-size: clamp(12px, 0.9vw, 17px);
+  opacity: 0.7;
+}
+
+.op-others-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8vh 0.8vw;
+}
+
+.op-other {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1vh 0.8vw;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: clamp(11px, 0.85vw, 16px);
+}
+
+.op-other-token {
+  font-weight: 800;
+  font-size: clamp(14px, 1.1vw, 22px);
+}
+
+.op-status {
+  padding: 0 1.2vw;
+  font-weight: 600;
+  font-size: clamp(12px, 1vw, 20px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 800px) {
+  .op-actions,
+  .op-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* App.css has a strong global "button" rule — these keep the
+   console buttons their own colours on this page only */
+.qd-screen button.op-call { background: #ffffff !important; color: #0d47c9 !important; }
+.qd-screen button.op-skip { background: #e8930c !important; color: #fff !important; }
+.qd-screen button.op-recall { background: #18a957 !important; color: #fff !important; }
+.qd-screen button.op-complete { background: #6a4ee6 !important; color: #fff !important; }
+.qd-screen button.op-logout { background: #d93838 !important; color: #fff !important; }
+.qd-screen button.op-issue { background: transparent !important; color: #fff !important; }
+.qd-screen button.op-issue:hover { background: rgba(255, 255, 255, 0.1) !important; }
+.qd-screen button.op-btn { padding: 2.2vh 0.5vw !important; font-size: clamp(14px, 1.25vw, 26px) !important; border-radius: 12px !important; }
+
+/* ---------------- JOIN BY PHONE (QR) PANEL ---------------- */
+.qd-main.qd-main-qr {
+  grid-template-columns: 1fr 1fr minmax(0, 0.6fr);
+}
+
+.qd-qr-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+  text-align: center;
+}
+
+.qd-qr-text {
+  font-size: clamp(12px, 1vw, 20px);
+  opacity: 0.9;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+/* Narrower columns when the QR panel is shown — keep the token on one line */
+.qd-main-qr .qd-serving-token {
+  font-size: clamp(40px, 5.2vw, 120px);
+  white-space: nowrap;
+}

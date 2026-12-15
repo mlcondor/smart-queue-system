@@ -1,0 +1,123 @@
+/* ==========================================================
+   VIRTUAL KIOSK — phone layout (classes start with "jn-")
+========================================================== */
+.jn-page {
+  min-height: 100vh;
+  background: var(--sq-bg);
+  color: #fff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.jn-page * { box-sizing: border-box; }
+
+.jn-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #eef3fc;
+  color: #0a2a6b;
+}
+.jn-logo {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: #0d47c9; color: #fff;
+  font-weight: 800; letter-spacing: 1px;
+}
+.jn-title { font-weight: 800; font-size: 17px; }
+.jn-subtitle { font-size: 13px; color: #4a5f8a; display: flex; gap: 8px; align-items: center; }
+.jn-offline {
+  background: #d93838; color: #fff;
+  border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700;
+}
+
+.jn-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 18px 40px;
+  text-align: center;
+}
+
+.jn-card, .jn-ticket {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  color: #0a2a6b;
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.jn-icon { font-size: 44px; margin-bottom: 8px; }
+.jn-big { font-size: 22px; font-weight: 800; margin: 10px 0 6px; }
+.jn-sub { font-size: 15px; color: #4a5f8a; line-height: 1.45; }
+
+.jn-label {
+  font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #4a5f8a;
+}
+.jn-token {
+  font-size: 64px; font-weight: 900; color: #0d47c9;
+  font-variant-numeric: tabular-nums; line-height: 1.1; margin: 6px 0;
+}
+
+.jn-serving { background: #e7f8ee; box-shadow: 0 0 0 4px #18a957, 0 10px 30px rgba(0,0,0,.25); }
+.jn-serving .jn-token { color: #0f8a45; }
+.jn-counter {
+  margin-top: 10px; font-size: 22px;
+  background: #18a957; color: #fff; border-radius: 12px; padding: 12px;
+}
+.jn-skipped { background: #fff6e8; }
+.jn-skipped .jn-token { color: #c77700; }
+.jn-completed .jn-token { color: #6b7a99; }
+
+.jn-btn {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 20px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #0d47c9;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.jn-btn:disabled { opacity: 0.6; }
+.jn-btn-light { background: #fff; color: #0d47c9; margin-top: 0; }
+
+.jn-error {
+  margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+  background: #fde8e8; color: #b42318; font-size: 14px;
+}
+.jn-note { max-width: 420px; font-size: 14px; opacity: 0.9; line-height: 1.45; }
+
+/* ---------- QR code (used on the display and /qr page) ---------- */
+.jq-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.jq-code { background: #fff; padding: 10px; border-radius: 14px; line-height: 0; }
+.jq-code svg { display: block; max-width: 100%; height: auto; }
+.jq-link { font-size: 13px; opacity: 0.85; word-break: break-all; }
+.jq-msg { opacity: 0.85; font-size: 15px; padding: 20px 0; }
+
+/* ---------- /qr standalone page (tablet or screen at the entrance) ---------- */
+.qp-page {
+  min-height: 100vh;
+  background: var(--sq-bg);
+  color: #fff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; padding: 30px; text-align: center;
+}
+.qp-title { font-size: clamp(28px, 5vw, 56px); font-weight: 900; }
+.qp-sub { font-size: clamp(16px, 2.2vw, 24px); opacity: 0.92; max-width: 760px; }
+.qp-steps { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.qp-step {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px; padding: 10px 16px; font-size: clamp(14px, 1.6vw, 18px);
+}
