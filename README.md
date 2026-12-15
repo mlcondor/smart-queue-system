@@ -88,4 +88,4 @@ npm test
 - **Capstone 2** (this version, branch `main`): self-service ticket kiosk with
   printed QR tickets, QR join on branch Wi-Fi, operator console with counters,
   live display, admin dashboard, automated tests.
-- **Capstone 1**: earlier prototype, kept in git under the tag `capstone-1`.
+- **Capstone 1**: earlier prototype, kept on the branch `capstone-1`.
